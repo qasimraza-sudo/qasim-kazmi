@@ -14,7 +14,7 @@ def click(event):
         screen.set(screen.get() + text)
 
 root = tk.Tk()
-root.title("Simple Calculator")
+root.title("Qasim the hacker Calculator")
 
 screen = tk.StringVar()
 entry = tk.Entry(root, textvar=screen, font="lucida 20 bold")
