@@ -1,31 +1,37 @@
+import tkinter as tk
 import random
 
-# Options available
-options = ["rock", "paper", "scissors"]
-
-print("Welcome to Rock, Paper, Scissors!")
-print("Enter your choice (rock, paper, scissors). Type 'quit' to exit.")
-
-while True:
-    user_choice = input("Your move: ").lower()
-
-    if user_choice == "quit":
-        print("Thanks for playing! Goodbye.")
-        break
-
-    if user_choice not in options:
-        print("Invalid choice. Please enter rock, paper, or scissors.")
-        continue
-
-    computer_choice = random.choice(options)
-    print(f"Computer chose: {computer_choice}")
+# --- main logic ---
+def play(user_choice):
+    choices = ["Rock", "Paper", "Scissors"]
+    computer_choice = random.choice(choices)
+    result = ""
 
     if user_choice == computer_choice:
-        print("It's a tie!")
-    elif (user_choice == "rock" and computer_choice == "scissors") or \
-         (user_choice == "paper" and computer_choice == "rock") or \
-         (user_choice == "scissors" and computer_choice == "paper"):
-        print("You win!")
+        result = "It's a tie!"
+    elif (user_choice == "Rock" and computer_choice == "Scissors") or \
+         (user_choice == "Paper" and computer_choice == "Rock") or \
+         (user_choice == "Scissors" and computer_choice == "Paper"):
+        result = "You win!"
     else:
-        print("You lose!")
-    print()  # Blank line for spacing
+        result = "You lose!"
+
+    result_label.config(
+        text=f"You chose {user_choice}\nComputer chose {computer_choice}\n{result}"
+    )
+
+# --- GUI setup ---
+root = tk.Tk()
+root.title("Rock Paper Scissors")
+root.geometry("300x300")
+
+tk.Label(root, text="Choose one:", font=("Arial", 14)).pack(pady=10)
+
+for choice in ["Rock", "Paper", "Scissors"]:
+    tk.Button(root, text=choice, width=12, font=("Arial", 12),
+              command=lambda c=choice: play(c)).pack(pady=5)
+
+result_label = tk.Label(root, text="", font=("Arial", 12), pady=20)
+result_label.pack()
+
+root.mainloop()
