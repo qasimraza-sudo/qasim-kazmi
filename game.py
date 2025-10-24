@@ -1,7 +1,6 @@
 import tkinter as tk
 import random
 
-# --- main logic ---
 def play(user_choice):
     choices = ["Rock", "Paper", "Scissors"]
     computer_choice = random.choice(choices)
@@ -20,7 +19,6 @@ def play(user_choice):
         text=f"You chose {user_choice}\nComputer chose {computer_choice}\n{result}"
     )
 
-# --- GUI setup ---
 root = tk.Tk()
 root.title("Rock Paper Scissors")
 root.geometry("300x300")
