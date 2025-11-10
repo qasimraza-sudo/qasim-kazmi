@@ -1,19 +1,3 @@
-# restaurant_pos_ultimate.py
-"""
-Professional Restaurant POS — single-file final build.
-
-Features:
-- Advanced SQLite login system (users.db) with default Admin qasimkazmi/minam
-- Menu persisted in menu.db (auto-populated first run: 10 cuisines x 200+ items + beverages)
-- Restaurant info persisted in restaurant_info.db (Admin editable)
-- Admin-only User Management popup (add/edit/remove/unlock/reset pw)
-- Admin/Manager Menu Management popup (add/edit/delete dish, update price/cost/cuisine)
-- Shared bill with cost, price, qty, total cost, total sale, profit
-- + / - quantity buttons for selected order line
-- Generate and open receipts for Customer & Seller
-- All functionality in one professional Tkinter window
-- Compatible with Python 3.17.2
-"""
 import tkinter as tk
 from tkinter import ttk, messagebox, simpledialog, filedialog
 import sqlite3, hashlib, os, tempfile, sys, datetime, random
