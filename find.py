@@ -1,6 +1,3 @@
-name = "the bodyguard"
-name.find('he')
-name.find('guard')
-
-print(name.find('guard'))
-print(name.find('he'))
+import numpy as np
+array = np.array([1, 2, 3, 4, 5])
+print("Array:", array)

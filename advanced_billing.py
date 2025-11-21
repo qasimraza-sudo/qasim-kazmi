@@ -2,6 +2,83 @@ import tkinter as tk
 from tkinter import messagebox
 import re  # for regex search
 
+
+
+import sqlite3
+import tkinter as tk
+from tkinter import messagebox
+
+# ---------------------- DATABASE SETUP ----------------------
+conn = sqlite3.connect("login_system.db")
+cursor = conn.cursor()
+
+cursor.execute("""
+CREATE TABLE IF NOT EXISTS users (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    username TEXT UNIQUE,
+    password TEXT
+)
+""")
+conn.commit()
+
+# Insert default admin account if not exists
+cursor.execute("SELECT * FROM users WHERE username=?", ("qasim110",))
+if cursor.fetchone() is None:
+    cursor.execute("INSERT INTO users (username, password) VALUES (?, ?)", ("qasim110", "minam"))
+    conn.commit()
+
+# ---------------------- LOGIN WINDOW ----------------------
+root = tk.Tk()
+root.title("Login System")
+root.geometry("350x250")
+root.config(bg="#dfe6e9")
+
+tk.Label(root, text="Restaurant Login", font=("Arial", 16, "bold"), bg="#dfe6e9", fg="#2d3436").pack(pady=10)
+
+tk.Label(root, text="Username:", bg="#dfe6e9").pack()
+username_entry = tk.Entry(root)
+username_entry.pack()
+
+tk.Label(root, text="Password:", bg="#dfe6e9").pack()
+password_entry = tk.Entry(root, show="*")
+password_entry.pack()
+
+def login():
+    user = username_entry.get().strip()
+    pwd = password_entry.get().strip()
+
+    cursor.execute("SELECT * FROM users WHERE username=? AND password=?", (user, pwd))
+    result = cursor.fetchone()
+
+    if result:
+        messagebox.showinfo("Login Successful", f"Welcome, {user}!")
+    else:
+        messagebox.showerror("Login Failed", "Invalid username or password.")
+
+def reset_password():
+    def save_new_password():
+        new_pwd = new_password_entry.get()
+        if not new_pwd:
+            messagebox.showwarning("Warning", "Password cannot be empty.")
+            return
+        cursor.execute("UPDATE users SET password=? WHERE username=?", (new_pwd, "qasim110"))
+        conn.commit()
+        messagebox.showinfo("Success", "Password reset successfully!")
+        reset_win.destroy()
+
+    reset_win = tk.Toplevel(root)
+    reset_win.title("Reset Password")
+    tk.Label(reset_win, text="Enter New Password:").pack(pady=5)
+    new_password_entry = tk.Entry(reset_win, show="*")
+    new_password_entry.pack(pady=5)
+    tk.Button(reset_win, text="Save", command=save_new_password).pack(pady=5)
+
+tk.Button(root, text="Login", width=15, bg="#74b9ff", command=login).pack(pady=10)
+tk.Button(root, text="Reset Password", width=15, bg="#55efc4", command=reset_password).pack()
+
+root.mainloop()
+
+
 # --- Menu Data ---
 menu_items = {
     "Burgers": {
