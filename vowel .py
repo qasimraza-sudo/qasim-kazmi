@@ -1,15 +1,21 @@
-w = input("Enter a word: ").lower()
+word = input("Enter the word: ").lower()
 
-vowels = 0
+vowel = 0
 consonants = 0
+vowel_count = {"a":0, "e":0, "i":0, "o":0, "u":0}
 
-for i in w:
-    if i in "aeiou":
-        vowels += 1
-        print(i, "is a vowel")
-    elif i in "bcdfghjklmnpqrstvwxyz":
+for ch in word:
+    if ch in "aeiou":
+        vowel += 1
+        vowel_count[ch] += 1
+        print(ch, "→ it is a vowel")
+    elif ch in "bcdfghjklmnpqrstvwxyz":
         consonants += 1
-        print(i, "is a consonant")
+        print(ch, "→ it is a consonant")
 
-print("Total vowels:", vowels)
+print("Total vowels:", vowel)
 print("Total consonants:", consonants)
+
+for v, count in vowel_count.items():
+    if count > 0:
+        print(v, "=", count)
