@@ -1,6 +1,6 @@
 shop = []
 
-def view_products():
+def view_student():
     if not shop:
         print("No products in the shop.\n")
         return
@@ -8,7 +8,7 @@ def view_products():
         print(f"Name: {item['name']}, Price: {item['price']}, Quantity: {item['quantity']}")
     print()
 
-def add_product():
+def add_student():
     name = input("Enter the name of product: ")
     price = float(input("Enter the price of product: "))
     quantity = int(input("Enter the quantity of the product: "))

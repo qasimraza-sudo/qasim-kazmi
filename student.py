@@ -3,14 +3,10 @@ students = []
 def add_student():
     name = input("Enter your name: ")
     roll = int(input("Enter your roll no: "))
-    marks = float(input("Enter your marks: "))
-    grade = input("Enter your grade: ")
-
     student = {
         "name": name,
-        "roll no": roll,
-        "marks": marks,
-        "grade": grade
+        "roll no": roll
+        
     }
     students.append(student)
     print("Student added successfully!\n")
@@ -21,7 +17,7 @@ def view_students():
         print("No students to view.\n")
         return
     for study in students:
-        print(f"Name: {study['name']}, Roll No: {study['roll no']}, Marks: {study['marks']}, Grade: {study['grade']}")
+        print(f"Name: {study['name']}, Roll No: {study['roll no']}")
     print()
 
 
@@ -29,7 +25,7 @@ def search_student():
     roll_no = int(input("Enter roll no to search: "))
     for study in students:
         if study['roll no'] == roll_no:
-            print(f" Found: Name: {study['name']}, Marks: {study['marks']}, Grade: {study['grade']}\n")
+            print(f" Found: Name: {study['name']}\n")
             return
     print(" Student not found.\n")
 def remove_student():

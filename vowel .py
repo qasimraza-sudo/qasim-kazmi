@@ -19,3 +19,4 @@ print("Total consonants:", consonants)
 for v, count in vowel_count.items():
     if count > 0:
         print(v, "=", count)
+

@@ -9,11 +9,11 @@ print("start index : ",match.start())
 print("end index : ",match.end())
 
 pattern = r"portal"
-matc = re.search(pattern , "steam up : a computer science portal for steam up")
+match = re.search(pattern , "steam up : a computer science portal for steam up")
 
-print(matc)
-if matc :
-    print("matched text :",matc.group())
+print(match)
+if match :
+    print("matched text :",match.group())
 
 s = "iqra.university"
 m = re.search(r".",s)

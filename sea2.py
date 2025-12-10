@@ -21,3 +21,4 @@ plt.show()
 df = sns.load_dataset('tips')
 sns.rugplot(df['total_bill'], color='black')
 plt.show()
+ 
