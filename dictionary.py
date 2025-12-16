@@ -37,7 +37,11 @@ print("\nMain Dictionary:", main_dict)
 print("Shallow Copy:", main_dict)
 print("Deep Copy:", main_dict)
 
-text_dict = {"name": "ali", "id": "12345", "subject": "mathamatics"}
+text_dict = {
+    "name": "ali",
+    "id": "12345",
+    "subject": "mathamatics"
+}
 text_dict.clear()
 print("\nDictionary after clearing all elements:")
 print(text_dict)
